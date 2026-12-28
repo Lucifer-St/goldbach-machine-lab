@@ -129,7 +129,7 @@ def main():
                 built.append(name)
     if args.replay:
         prefix = subprocess.check_output(
-            [lean, "--print-prefix"], cwd=HERE, text=True
+            [lean, "--print-prefix"], cwd=HERE, encoding="utf-8"
         ).strip()
         checker = (
             Path(prefix)

@@ -47,3 +47,48 @@ article:nth-child(4) p{margin-bottom:2.3mm}
 article:nth-child(4) .eq{margin:3mm 0}
 article:nth-child(4) h2{margin-top:4mm}
 article:nth-child(4) .note{margin:3mm 0}
+nav{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:10.5pt;margin-bottom:5mm}
+.commands td,.commands th{text-align:left;padding:1.1mm 2mm}
+.commands td{vertical-align:top}
+.commands code{line-height:1.22}
+@media screen{
+  article{height:auto;min-height:297mm;padding-bottom:25mm;scroll-margin-top:8px}
+  a:hover{color:#a4350b}
+  a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  li:target{background:#f5f7ff;outline:2px solid var(--blue);outline-offset:2px}
+  h1,h2,.eq,th{text-wrap:balance}
+  .cover h1 span,.cover .caption span{display:inline-block}
+}
+@media screen and (max-width:820px){
+  body,:lang(zh-CN) body{font-size:16px;line-height:1.64;overflow-wrap:anywhere}
+  article{width:100%;min-height:0;margin:0 auto 12px;padding:24px clamp(16px,5vw,36px)}
+  header,footer{flex-wrap:wrap;gap:5px 12px}
+  header{margin-bottom:22px}
+  header span{font-size:12px;letter-spacing:.025em}
+  footer{position:static;margin-top:24px;font-size:12px}
+  .cover h1,h1{font-size:clamp(27px,7vw,38px);margin:0 0 18px;letter-spacing:0}
+  .cover h1{margin-top:24px}
+  h2{font-size:22px}
+  .lead,.cover .lead{font-size:17px}
+  .note,nav{font-size:16px}
+  .eq{font-size:clamp(17px,4vw,22px)}
+  .refs,.caption{font-size:14px}
+  .refs li{margin-bottom:12px}
+  nav{gap:0 16px}
+  nav a{padding:5px 0}
+  .tape span{min-width:0;line-height:1.85;font-size:clamp(13px,3.3vw,18px)}
+  .line{font-size:clamp(12px,3.2vw,16px)}
+  .line div{white-space:nowrap}
+  td,th,#delay td,#delay th{font-size:14px;line-height:1.4;padding:6px 3px;overflow-wrap:normal}
+  #delay td,#delay th{font-size:clamp(12px,3.3vw,14px)}
+  .commands,.commands tbody,.commands tr,.commands td{display:block}
+  .commands tr:first-child{position:absolute;clip-path:inset(50%)}
+  .commands td{padding:4px 0;font-size:15px}
+  .commands td:first-child{border-bottom:0;padding-top:12px}
+  .commands code{font-size:clamp(13px,3.5vw,15px)}
+}
+@media screen and (max-width:460px){
+  .cover h1 span{display:block}
+  nav{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+  nav a{padding:9px 0}
+}

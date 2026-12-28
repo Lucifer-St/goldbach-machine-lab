@@ -52,11 +52,11 @@ t ≥ 43 + 4 × (n−4)/2 + 4 × (n−3) + 2 = 6n + 25.
 
 ## 两项通用定理
 
-- [Sharp.lean](Sharp.lean) 的 `earliest` 证明对每个 k ≥ 2，要求多留一个停机格能使最少工作态数从 k 变为 k + 1 的最短空带轨迹恰有 2k 步。`determined` 保证同一空带和写移序列强制全部读入。留停机格允许从未访问它。Lean 不检查第 1,026 步的特定排除树，该实例见 [transfer](../transfer/README.md)。
+- [Sharp.lean](Sharp.lean) 的 `earliest` 证明对每个 k ≥ 2，要求多留一个停机格能使最少工作态数从 k 变为 k + 1 的最短空带轨迹恰有 2k 步。`determined` 保证同一空带和写移序列强制全部读入。留停机格允许从未访问它。Lean 不检查第 1,026 步的特定排除树，该实例见 [transfer](https://github.com/Lucifer-St/turing-trace-minimizer/blob/v1.0.0/transfer/README.md)。
 - [Orbit.lean](Orbit.lean) 的 `counter` 对任意部分确定性系统和单射编码给出相邻检查点的强制时差。它要求每个检查点都能正步到达下一个。该文件只用 Std，可用相同版本的 `lean Orbit.lean` 直接验证。
 
 ## 来源与署名
 
-- [TMKernel.lean](TMKernel.lean)、[TMBridge.lean](TMBridge.lean) 和 [LC18TriProof.lean](LC18TriProof.lean) 保留原有来源说明。参考与改编自 Google DeepMind [Cryptids](https://github.com/google-deepmind/cryptids/tree/e525a72eafd243c034206e4a1ac2220f63661518) 中的机器与证明，涉及 Teruhashisama、Gemini-neon 的协助，以及 we* (@mizopl) 的 `catalan_mersenne_16`。原版权声明为 Copyright (c) 2026 Google LLC，许可见项目根目录 [Apache License 2.0](../LICENSE)。
+- [TMKernel.lean](TMKernel.lean)、[TMBridge.lean](TMBridge.lean) 和 [LC18TriProof.lean](LC18TriProof.lean) 保留原有来源说明。参考与改编自 Google DeepMind [Cryptids](https://github.com/google-deepmind/cryptids/tree/e525a72eafd243c034206e4a1ac2220f63661518) 中的机器与证明，涉及 Teruhashisama、Gemini-neon 的协助，以及 we* (@mizopl) 的 `catalan_mersenne_16`。其中试除模块另见 [CatalanMersenne16.lean](https://github.com/google-deepmind/cryptids/blob/3666b3b8ccf577211355de4c61d7647ec47bd363/Cryptids/CatalanMersenne16.lean)。原版权声明为 Copyright (c) 2026 Google LLC，许可见项目根目录 [Apache License 2.0](../LICENSE)。
 - 边界控制思路也参考了 [SESZFY 在 goldbach-proofs 讨论 #9250 中的公开回复](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20562665)。原注释中的搜索脚本、表格与草稿名称用于追溯来源，均非构建依赖。
 - 本目录的 [Goldbach19.lean](Goldbach19.lean) 是连接本项目两套证明并推导最小输出与时间界的代码，与 Cryptids 中的同名文件分属不同项目。

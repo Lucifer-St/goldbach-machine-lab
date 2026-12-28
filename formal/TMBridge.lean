@@ -2,6 +2,12 @@ import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.BinaryRec
 import Mathlib.Logic.Equiv.Basic
 
+/-
+Copyright (c) 2026 Google LLC. All rights reserved.
+Apache-2.0. Modified in Goldbach Machine Lab for the 18-state contract,
+including the packed half-tape bridge and pair semantics.
+-/
+
 /- The Boolean semantics below specialize the issued TmGoldbach18BehaviorChallenge
 statement. The binary half-tape certificate uses Mathlib's Nat.bit and Nat.testBit.
 For the reference machine and symbolic-execution background see Teruhashisama,

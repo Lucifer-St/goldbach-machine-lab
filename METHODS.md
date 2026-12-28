@@ -1,5 +1,20 @@
 # Methods and evidence
 
+## Reproduction map · 复现入口
+
+| Evidence | Owner and entry point |
+| --- | --- |
+| Theorems and axiom audit | [Lean](formal/README.md), 4.36.0 with nine locked packages |
+| Python replays and local exclusions | `python -B verify.py --full` in the research root |
+| Counter experiments | [gml/transfer.py](gml/transfer.py), used by `python -B -m gml ablation` |
+| Optional bounded CPU/GPU comparison | [accelerator/compare.py](accelerator/README.md), 84,120 probes |
+| Fixed traces and certificate trees | [Turing Trace Minimizer 1.0.0](https://github.com/Lucifer-St/turing-trace-minimizer/releases/tag/v1.0.0), `python -B check.py` there |
+| Interactive replay | [Turing Machine Playground 1.0.0](https://github.com/Lucifer-St/turing-machine-playground/releases/tag/v1.0.0), `node tests/engine.cjs` there |
+
+`gml/transfer.py` implements checkpoint experiments. The finite trace solver has its own independent implementation. The simulator vendors a digest-checked snapshot from the original release. Neither tool is imported by the research checks.
+
+研究仓保留数学证明、数对回放、消融和可选 GPU 对照。固定轨迹证书和浏览器引擎各在自己的版本内复验。机器表与 115 段检查点由这里的 Python 复算核对，展品按原版文件哈希锁定。完整命令见[迁移指南](MIGRATION.md)。
+
 ## Reading a transition
 
 In [machines.json](data/machines.json), rows A, B, … are separated by underscores. Each row holds the read-0 then read-1 triple. For example, 0RC writes zero, moves right and enters C. A missing triple (---) halts without writing or moving. The initial head is at zero. Positions extend in both directions. A count measures completed moves.
@@ -38,4 +53,9 @@ The weak baseline uses halt/repeat and inverse closure. In [ablation.json](data/
 
 ## Limits of the trace solver
 
-[transfer](transfer/README.md) treats a concrete start tape, a moving word and an optional final halt observation. Prefix incompressibility does not rule out different algorithms. The instance checker is Python and is outside the Lean trusted base. The construction in Sharp.lean is a separate general theorem. The solver may return UNKNOWN when limited. It never interprets that as exclusion.
+[transfer](https://github.com/Lucifer-St/turing-trace-minimizer/blob/v1.0.0/transfer/README.md) treats a concrete start tape, a moving word and an optional final halt observation. Prefix incompressibility does not rule out different algorithms. The instance checker is Python and is outside the Lean trusted base. The construction in Sharp.lean is a separate general theorem. The solver may return UNKNOWN when limited. It never interprets that as exclusion.
+
+
+## Reading the report
+
+[English](report/Goldbach-Machine-Lab.html) and [中文版](report/Goldbach-Machine-Lab-ZH.html) include nine references. For the publisher link in reference 6, see also [Biermann (1972), DOI metadata](https://api.crossref.org/works/10.1016/0004-3702%2872%2990048-3). This identifier belongs to that earlier article.

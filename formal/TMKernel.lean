@@ -2,6 +2,12 @@ import Mathlib.Computability.TuringMachine.Tape
 import Mathlib.Data.Nat.Prime.Defs
 
 /-
+Modified in Goldbach Machine Lab. The divisor-test source is Cryptids
+CatalanMersenne16.lean at 3666b3b8ccf577211355de4c61d7647ec47bd363.
+The e525a72 revision below covers the other four files.
+-/
+
+/-
 Copyright (c) 2026 Google LLC. All rights reserved.
 Released under the Apache License, Version 2.0, included in the repository LICENSE.
 

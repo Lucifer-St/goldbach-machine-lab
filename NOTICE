@@ -1,5 +1,5 @@
 Goldbach Machine Lab
-Local research edition 1.0, 28 December 2026
+Research edition 2.0.0, 28 December 2026. Project maintained by Lucifer-St.
 
 This distribution uses the Apache License, Version 2.0. Copyright and
 attribution notices in the original source files have been preserved.
@@ -14,12 +14,36 @@ https://github.com/google-deepmind/cryptids/tree/e525a72eafd243c034206e4a1ac2220
 The trimmed-tape semantics, integer-tape interpretation, machine designs
 and proof patterns in TMKernel, TMBridge and LC18TriProof are adaptations.
 They draw on Goldbach19, Goldbach21, Machines, ErdosTernary14 and
-CatalanMersenne16. Credits include Teruhashisama with Gemini-neon
-assistance, and we* (@mizopl) for catalan_mersenne_16. Changes include
+CatalanMersenne16. The last file is from the separate revision below.
+https://github.com/google-deepmind/cryptids/blob/3666b3b8ccf577211355de4c61d7647ec47bd363/Cryptids/CatalanMersenne16.lean
+Credits include Teruhashisama with Gemini-neon
+assistance, and we* (PROOFER v26 and @mizopl) for catalan_mersenne_16. Changes include
 the trial interfaces, concrete table, local exclusions and composition.
 The new formal/Goldbach19.lean is a project-specific bridge and least-output
 argument. Upstream code, task descriptions and challenge implementations
 are not claimed as original work by this project.
+
+File and design provenance
+
+TMKernel adapts tape semantics and a reflected trial divider. TMBridge
+specializes Boolean semantics and a packed half-tape certificate for the
+Goldbach.tech behavior challenge. LC18TriProof changes the trial direction,
+state labels and boundary wiring. Each carries an adaptation notice.
+The earlier 25-state baseline is due to Andrew Yao and Yijun Leng.
+The 21-state design is due to Maxence Faldor and Moritz Firsching.
+The ErdosTernary14 reference credits Tristan Stérin for that machine.
+Goldbach.tech challenge definitions and interfaces informed this work.
+https://github.com/CGandGameEngineLearner/goldbach-proofs
+Lean and the packages pinned by formal/lake-manifest.json are external
+build dependencies. Their source and binaries are not bundled.
+
+The other formal/ modules are project proofs, audit code and finite
+certificate terms. LC18PivotSeal* covers a local pivot family. Macro,
+Orbit and Sharp are general arguments. Data files machines.json and
+pivot-cuts.json store project tables and witnesses, warm.json is the
+preloaded 17-state replay index, and ablation.json records experiments
+from gml/transfer.py. The separate simulator uses a frozen data snapshot.
+https://github.com/Lucifer-St/turing-machine-playground/releases/tag/v1.0.0
 
 Design sources and data
 
@@ -27,7 +51,7 @@ The boundary design acknowledges SESZFY's 19-state construction.
 https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20562665
 This package does not include the discussion's attached proof bundle.
 
-The fixed reference trace is numerical observation data derived from the
+The fixed reference trace discussed in the report is numerical observation data derived from the
 public 18-state blank-halt table of skayla2007, revision c5627fe.
 https://github.com/skayla2007/goldbach-18-blank-halt/tree/c5627fe6946be89b01ee2d66e1cf713eb698d798
 No implementation files or proof text from that repository are distributed.
@@ -36,7 +60,8 @@ The external test identifiers are mathematical data from the bbchallenge
 Collaboration, Determination of the fifth Busy Beaver value, v2, pp. 9, 15.
 https://arxiv.org/abs/2509.12337v2
 The five-state champion is due to Heiner Marxen and Juergen Buntrock.
-The solver, checker and tests in transfer are locally implemented.
+The solver, checker, tests and derived observations are distributed separately.
+https://github.com/Lucifer-St/turing-trace-minimizer/releases/tag/v1.0.0
 
 The portable regression, local-exclusion audit and optional CUDA comparison
 adapt this project's earlier LC18TriProof, LC18PivotSeal, lc18warp and

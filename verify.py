@@ -8,7 +8,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from exhibit.build import build
 from gml.audit import audit
 from gml.machine import RAW, ROOT, parse, require
 from gml.replay import positive, warm
@@ -16,7 +15,7 @@ from gml.transfer import experiment
 
 
 def linked_table(name, declaration, raw, holes=()):
-    """Cross-check the JS/Python table against the literal rows in the proof."""
+    """Cross-check the Python table against the literal rows in the proof."""
     text = (ROOT / "formal" / name).read_text(encoding="utf8")
     data = (
         text.split("def " + declaration + " :", 1)[1].split("![", 1)[1].split("]", 1)[0]
@@ -39,8 +38,7 @@ def linked_table(name, declaration, raw, holes=()):
 
 def sha256_manifest():
     manifest = ROOT / "SHA256SUMS"
-    if not manifest.exists():
-        return
+    require(manifest.is_file(), "missing SHA256SUMS")
     for line in manifest.read_text(encoding="utf8").splitlines():
         want, name = line.split("  ", 1)
         p = Path(name)
@@ -54,14 +52,14 @@ def sha256_manifest():
     print("SHA256SUMS OK")
 
 
-def run(*args, cwd=ROOT):
-    subprocess.run([sys.executable, "-B", *args], cwd=cwd, check=True)
+def run(*args):
+    subprocess.run([sys.executable, "-B", *args], cwd=ROOT, check=True)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "--full", action="store_true", help="also recompute all finite benchmarks"
+        "--full", action="store_true", help="also recompute the research benchmarks"
     )
     args = p.parse_args()
     if not __debug__:
@@ -69,21 +67,13 @@ def main():
     sha256_manifest()
     linked_table("LC18TriProof.lean", "table", "asc19")
     linked_table("LC18PivotSealBase.lean", "fixedRows", "pivot18", (32, 4, 22))
-    require(
-        (ROOT / "index.html").read_text(encoding="utf8") == build(), "stale exhibit"
-    )
     cuts = audit()
     require(
         cuts["total"] == 389017 and sum(cuts["witnesses"].values()) == 742, "bad union"
     )
-    print("Both tables, exhibit sources and 742 certificates OK", flush=True)
-    run("transfer/verify.py")
-    run("transfer/sharp.py")
-    run("transfer/external.py")
+    print("Both tables and 742 certificates OK", flush=True)
     run("-m", "unittest", "discover", "-s", "tests")
     if args.full:
-        run("transfer/reproduce.py")
-        run("-m", "unittest", "-v", cwd=ROOT / "transfer")
         print(positive(), flush=True)
         require(
             warm() == json.loads((ROOT / "data/warm.json").read_bytes()),
@@ -95,7 +85,7 @@ def main():
             "ablation mismatch",
         )
         print("11,508,491 steps and all nine ablations reproduced.")
-    print("Portable checks passed. Lean, Node and CUDA have separate commands.")
+    print("Portable checks passed. Lean and CUDA have separate commands.")
 
 
 if __name__ == "__main__":

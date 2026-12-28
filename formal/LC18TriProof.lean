@@ -2,6 +2,11 @@ import TMKernel
 import Mathlib.Data.Fin.VecNotation
 
 /-
+Modified in Goldbach Machine Lab. The ascending test, boundary wiring
+and the table used here are specific to this adaptation.
+-/
+
+/-
 Ascending divider with independent labels for each state. Based on the
 local trial invariants lc18inv6.md, lc18inv6check.py and SAT search
 lc18trifit.py / lc18trislide.py. The concrete c=0 table is item 3 (zero

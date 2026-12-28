@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this release when using its software or results. See NOTICE for upstream credits."
+type: software
+title: "Goldbach Machine Lab"
+authors:
+  - name: "Lucifer-St"
+    website: "https://github.com/Lucifer-St"
+version: "2.0.0"
+date-released: "2026-12-28"
+license: Apache-2.0
+repository-code: "https://github.com/Lucifer-St/goldbach-machine-lab"
+url: "https://github.com/Lucifer-St/goldbach-machine-lab/releases/tag/v2.0.0"
