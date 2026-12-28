@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The cost of a halt cell in small Turing machines</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<article class="cover">
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Summary</span></header>
+<div class="content">
+<h1>The cost of a halt cell in small Turing machines</h1>
+<p class="lead">When can keeping one transition undefined force an extra state? A search for a small Goldbach machine led us to separate two questions about fixed traces and partially fixed tables.</p>
+<p class="note">For every k ≥ 2 there is a blank-tape trace of 2k moves whose minimum state count rises from k to k + 1 when one halt cell must be available. No shorter trace can force this cost at budget k.</p>
+<h2>Results and evidence</h2>
+<div class="table"><table>
+<tr><th>Question</th><th>Finding</th><th>Evidence</th></tr>
+<tr><td>Blank-tape search</td><td>19 states, least witness on halt</td><td>Lean proof</td></tr>
+<tr><td>Three free table cells</td><td>389,017 completions excluded</td><td>Lean and replay</td></tr>
+<tr><td>Earliest reservation cost</td><td>2k moves for every k ≥ 2</td><td>Lean proof</td></tr>
+<tr><td>17-state reference boundary</td><td>1,025 feasible, 1,026 infeasible</td><td>Finite certificates</td></tr>
+</table></div>
+<h2>Scope</h2>
+<p>The Goldbach conjecture remains open. Our construction does not meet the original 18-state pair specification, and we do not rule out such a machine. The public 18-state blank-tape construction [2] meets a different specification.</p>
+<p>We report a checked construction, a local exclusion, an elementary extremal result and reproducible experiments. We make no priority claim. In particular, the finite boundary depends on the exact observed actions and on allowing an unused halt cell.</p>
+<p class="caption">Local technical report · 28 December 2026 · English and Chinese editions · No peer review</p>
+<p class="caption">Theorem and file names identify the evidence. Page 8 lists reproduction instructions, related work and tool use.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>01 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Blank tape</span></header>
+<div class="content">
+<h1>A 19-state search from blank</h1>
+<p class="lead">Write bad(n) for an even integer n ≥ 4 admitting no sum of two primes. Start in state A on an all-zero, two-way infinite tape. A defined transition reads and writes one bit, moves one cell left or right and changes state. An undefined transition halts without adding a move.</p>
+<h2>Encoding a pair</h2>
+<p>State L scans the left end of two blocks of p + 1 and q + 1 ones separated by one zero. Configurations use head-relative coordinates, identifying translations of the entire tape and head.</p>
+<div class="tape"><span>0</span><span>0</span><span class="read">1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span></div>
+<p class="caption">The colored cell is scanned. This encodes 7 + 3. Entry L1 writes 0, moves right and enters C. After 301 moves the machine reaches 10 + 2.</p>
+<h2>From local moves to the search</h2>
+<p>The boot reaches (2,2) in 43 moves. For all p,q ≥ 2 a prime pair reaches (p + q,2) in positive time. Every other pair reaches (p − 1,q + 1). The first rule raises the sum by two. The second preserves it. From (1,q) two further moves produce a halt at B reading zero.</p>
+<p>For an even n, start at (n − 2,2). The left summand decreases until the search either succeeds or reaches 1. If a least bad n exists, induction through the successful earlier stages reaches the failing stage. With no bad n, strictly increasing arrival times contradict any finite halt.</p>
+<p class="eq">t ≥ 43 + 4(n − 4)/2 + 4(n − 3) + 2 = 6n + 25</p>
+<p>Starting at p ≥ 2, the first three states after L are C, B and D. Each return therefore costs at least four moves. Before the least failure there are (n − 4)/2 successful stages. Failure takes n − 3 pair updates. At halt the ones are exactly at −1 and 1 through n, relative to the head.</p>
+<p class="note">Goldbach19.result and firstOutput prove the claims. The design draws on [1,3]. The 43-step boot is a property of this table, with no claim of optimality.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>02 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Local exclusion</span></header>
+<div class="content">
+<h1>Three edits cannot repair this table</h1>
+<p class="lead">Consider the separate 18-state table pivot18. Fix entry L and 33 cells. Leave Q0, C0 and L0 free. Each cell allows two writes, two directions and 18 successor states, or an immediate halt. Independent choices yield 73³ = 389,017 tables.</p>
+<h2>The rejected property</h2>
+<p>Every p,q ≥ 2 must reach the prescribed successor on page 2 in positive time. This includes odd sums. Intermediate visits to other pairs are allowed. There is no boot premise, first-return restriction or time limit.</p>
+<div class="table"><table>
+<tr><th>Obstruction</th><th>Certificates</th><th>New tables in audit order</th></tr>
+<tr><td>Repeating outward half-tape</td><td>450</td><td>240,329</td></tr>
+<tr><td>Halt before the target</td><td>128</td><td>97,453</td></tr>
+<tr><td>Repeated relative configuration</td><td>34</td><td>30,674</td></tr>
+<tr><td>Incompatible terminal values or parity</td><td>64</td><td>15,215</td></tr>
+<tr><td>Impossible checkpoint delay</td><td>7</td><td>3,275</td></tr>
+<tr><td>Closed predecessor set</td><td>59</td><td>2,071</td></tr>
+<tr><td>Union</td><td><strong>742</strong></td><td><strong>389,017</strong></td></tr>
+</table></div>
+<p class="caption">Certificates may overlap. Changing their order changes the last column. These figures do not estimate how many candidates would survive removing a technique.</p>
+<h2>A delay certificate</h2>
+<p>Set Q0 to 1LA, leaving both other cells free. The run from (4,3) at move 38 coincides with the run from (3,4) at move 36. The former must pass through the latter without repeating a configuration. It must therefore reach (3,4) at move 2. The actual state at that time is not L, a contradiction.</p>
+<p>An inverse certificate works differently. A finite set contains the target, excludes the source and includes every allowed one-step predecessor of every member. Induction backwards rules out a path. Allowing sets of actions at each of the three cells eliminates whole boxes of tables together.</p>
+<p class="caption">Formal entry point LC18PivotSeal.result. The separate data audit uses gml/audit.py and data/pivot-cuts.json.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>03 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Transfer</span></header>
+<div class="content">
+<h1>Transferring the delay test</h1>
+<p class="lead">Suppose a partial deterministic system must visit infinitely many distinct checkpoints from x. Its orbit cannot repeat, since repetition would restrict it to finitely many points. Let x reach y after r > 0 moves. If the runs from x and y meet at z after i and j moves, respectively, then</p>
+<p class="eq">i = r + j　 x → y → z</p>
+<p>Reject if i ≤ j or if x does not reach y at i − j. Orbit.counter proves this for any injective encoding C with the law that C(n) must reach C(n + 1) in positive time for every n. The Goldbach case allows termination and uses LC18NoCycle separately.</p>
+<h2>Three independent counter specifications</h2>
+<p>Unary appends a one. Binary carries past the low bits with a fixed left marker. Wings grows both blocks outward from a central zero. We exhaust all 9⁴ two-state tables for each of the first two specifications. For Wings we take the 38,305 tables within two cell changes of a six-state reference, including the original.</p>
+<div class="table"><table>
+<tr><th>Task</th><th>Moves</th><th>Extra vs weak</th><th>Extra vs strong</th><th>Unresolved</th></tr>
+<tr><td>Unary</td><td>4</td><td>477</td><td><strong>60</strong></td><td>189</td></tr>
+<tr><td>Unary</td><td>12</td><td>461</td><td><strong>1</strong></td><td>156</td></tr>
+<tr><td>Unary</td><td>32</td><td>461</td><td><strong>1</strong></td><td>156</td></tr>
+<tr><td>Binary</td><td>4</td><td>96</td><td><strong>10</strong></td><td>17</td></tr>
+<tr><td>Binary</td><td>12</td><td>93</td><td><strong>0</strong></td><td>3</td></tr>
+<tr><td>Binary</td><td>32</td><td>93</td><td><strong>0</strong></td><td>2</td></tr>
+<tr><td>Wings</td><td>4</td><td>2</td><td><strong>0</strong></td><td>6,029</td></tr>
+<tr><td>Wings</td><td>12</td><td>623</td><td><strong>89</strong></td><td>3,509</td></tr>
+<tr><td>Wings</td><td>32</td><td>1,178</td><td><strong>205</strong></td><td>2,285</td></tr>
+</table></div>
+<p class="caption">Rows are independent. We test six adjacent obligations on C(1) through C(7). The move cap is per source. Unresolved means no tested obstruction sufficed.</p>
+<p>The weak baseline checks halts, repeats and completed inverse closures of at most 24 configurations. The strong one adds half-tape drift and skipped later checkpoints on the same prefixes. Extra counts are incremental rejections by delay. The last column uses the strong baseline plus delay.</p>
+<p class="note">At 32 moves, delay removes 205 of 2,490 remaining Wings tables (8.2%). It adds nothing on Binary. Three designed tasks cannot establish a general speedup.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>04 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Extremal bound</span></header>
+<div class="content">
+<h1>The earliest cost of a halt cell</h1>
+<p class="lead">Fix a blank tape and a word of writes and directions. Allow arbitrary state assignments. Let s be the fewest rows needed to realize it with a total table. Let h require at least one undefined cell. A halt at the end is not required. Unreachable states are allowed.</p>
+<p class="eq">s ≤ h ≤ s + 1</p>
+<p>Fill unused cells to totalize a witness. Conversely, add an unreachable empty row to a total table. How short can a trace with s ≤ k and h > k be?</p>
+<h2>Theorem. For every k ≥ 2 the minimum is 2k.</h2>
+<p>Fewer than 2k moves cannot touch every cell of a k-row binary table. Removing an untouched action preserves the observed run. For sharpness use the following word from blank, with 1R denoting a write of one followed by a move right. Exponents denote repetition.</p>
+<p class="eq">(1R)ᵏ⁻¹ (1L)ᵏ⁻¹ 1R 0R</p>
+<div class="line"><div style="width:50%">1R　1R　1R　1L</div><div style="width:37.5%">1L　1L　1R</div><div style="width:12.5%">0R</div></div>
+<p class="caption">At k = 4 the blue moves read zero. The other four read one. Only the red move writes zero.</p>
+<p>The head first writes a solid block at positions 0 through k − 1. It returns left to 0, moves right to 1, then erases that cell. Thus the reads are k zeros followed by k ones. A cycle of k states realizes the word by visiting each row once per read column in the same order.</p>
+<p>In each constant-input block the last action differs from every earlier action of that block. If a state were reused inside the block, the two suffixes would execute in lockstep until the later one reached the last action, forcing equality with an earlier action. This is impossible. Each column therefore occupies k distinct rows. A table with k rows has no room for a halt.</p>
+<p class="note">Hence s = k and h = k + 1. Sharp.earliest checks the uniform bound. Sharp.determined verifies that identical blank starts and writes/moves force identical reads. Separately we checked 95 solver decisions for k = 2 through 20.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>05 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Fixed traces</span></header>
+<div class="content">
+<h1>A one-move boundary</h1>
+<p class="lead">We record the writes and directions of the public 18-state machine by skayla2007 [2] from blank. The state sequence may change. A reserved cell can be anywhere and need never be used.</p>
+<div class="table"><table>
+<tr><th>Prefix length</th><th>Minimum total</th><th>Minimum with a hole</th></tr>
+<tr><td>1,025</td><td>17</td><td>17</td></tr>
+<tr><td>1,026 through 1,541</td><td>17</td><td><strong>18</strong></td></tr>
+</table></div>
+<p>At 1,025 moves a total 16-state table is excluded and a 17-state witness with a hole exists. At move 1,026 that witness writes 0 left where the reference writes 1 left. One bad continuation alone proves little. To exclude every 17-state witness with a hole, we cover column capacities (16,17) and (17,16).</p>
+<h2>How to check a negative certificate</h2>
+<p>Give each time a latent state. Equal states seeing the same bit must agree on the action and on the known successor. A common input continuation producing different actions separates two states. When incompatible representatives saturate a column, every other use of that column must merge into them. At a split the checker demands every compatible merge and a fresh representative when capacity permits.</p>
+<p>The 1,026 refutation took 44 search nodes. A separate Python checker recomputes conflicts and branch coverage. At 1,541 we also exhibit a total 17-state table and an 18-state table with a hole. Prefix monotonicity gives the entire interval. The instance proofs are executable certificates outside Lean.</p>
+<h2>External controls</h2>
+<div class="table"><table>
+<tr><th>Five-state source [8]</th><th>First failure, 4 total</th><th>First failure, 4 with hole</th></tr>
+<tr><td>Marxen–Buntrock</td><td>24</td><td>17</td></tr>
+<tr><td>Cycler</td><td>9</td><td>9</td></tr>
+<tr><td>Translated cycler</td><td>14</td><td>11</td></tr>
+</table></div>
+<p class="caption">Each boundary checks a feasible predecessor and the first infeasible prefix. All three sources were replayed for 4,096 moves. Separately 16,380 one- and two-state decisions matched brute force. These restrictions do not apply to other algorithms.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>06 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Failure analysis</span></header>
+<div class="content">
+<h1>A false halt after 11.5 million moves</h1>
+<p class="lead">In a separate experiment, a 17-state candidate completed 114 pair updates before stopping at sum 98. A single decomposition, 98 = 79 + 19, shows that the machine failed.</p>
+<p class="eq">89 + 9 = 98 = 79 + 19</p>
+<h2>A reproducible failure</h2>
+<p>Start on a prewritten (3,3). The left block has p + 1 ones and the right block only q ones. The target after a prime pair is (p + q − 1,3). If either summand is composite, the target is (p − 1,q + 1). This example uses its own initialization and encoding.</p>
+<div class="table"><table>
+<tr><th>Event</th><th>Elapsed moves</th><th>Checkpoint</th></tr>
+<tr><td>Prewritten start</td><td>0</td><td>3 + 3</td></tr>
+<tr><td>Last composite-left stage starts</td><td>10,970,932</td><td>90 + 8</td></tr>
+<tr><td>First prime-left, composite-right</td><td>11,100,838</td><td>89 + 9</td></tr>
+<tr><td>Halt in M reading zero</td><td><strong>11,508,491</strong></td><td>Head at 101</td></tr>
+</table></div>
+<p>All 46 prime-pair updates and 68 composite-left updates passed. The last segment alone took 407,653 moves. Since 9 is divisible by 3, the correct successor was (88,10). Stopping here misses later prime pairs.</p>
+<h2>How to test the right branch</h2>
+<p>Writing (89,9) directly reproduces the same false halt in roughly 3.5% of the moves. Select inputs by branch as well as size. Cover a composite on the left, two primes, and a prime followed by a composite. Finite tests still leave the universal obligation open.</p>
+<p class="note">In index.html choose “17-state failure” and jump to 89 + 9 or the halt. Python generates the index of 115 segments in a continuous run. The browser recomputes individual segments. Node independently checks the endpoints and their connections.</p>
+<p class="caption">This candidate is distinct from the 17-state machines used to replay the public trace on page 6.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>07 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>TECHNICAL REPORT　/　Reproduction</span></header>
+<div class="content">
+<h1>Reproduction and related work</h1>
+<p class="lead">Lean verifies universal claims. Python checks finite certificates. Simulators illustrate individual trajectories. Each has a separate scope.</p>
+<pre>python -B verify.py --full
+python -B transfer/external.py
+node tests/engine.cjs
+python -B formal/verify.py --replay</pre>
+<p class="caption">Run at the package root. Lean 4.36.0 needs the pinned Mathlib cache. See formal/README.md for setup and axiom checks. The optional CUDA comparison matched CPU classifications on 84,120 bounded probes.</p>
+<h2>What prior work already covers</h2>
+<p>Cryptids includes a 19-state machine [1]. Community work includes an 18-state blank-tape solution [2], 19-state control [3], a Lean exclusion of 5,329 two-cell completions [4] and local state bounds with a halt constraint [5]. Our three-cell result and 1,026 boundary use different tables or observations. Size alone is no efficiency comparison.</p>
+<p>Machine inference and minimization have precedents [6,7]. Single-string prefix hardness [9] does not automatically extend to reads constrained by tape feedback. The complete fifth Busy Beaver determination [8] illustrates the difference between resolving a full class and a local obstruction.</p>
+<ol class="refs"><li><a href="https://github.com/google-deepmind/cryptids/blob/e525a72eafd243c034206e4a1ac2220f63661518/Cryptids/Goldbach19.lean">Google DeepMind. Cryptids, Goldbach19.lean. Revision e525a72.</a></li>
+<li><a href="https://github.com/skayla2007/goldbach-18-blank-halt/tree/c5627fe6946be89b01ee2d66e1cf713eb698d798">skayla2007. An 18-state blank-tape halting machine for Goldbach. Revision c5627fe.</a></li>
+<li><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20562665">SESZFY. 19-state construction, discussion #9250, comment 20562665.</a></li>
+<li><a href="https://github.com/pacholigoooo/goldbach-proofs/blob/f4bb8874983f87c4b5d62a4a3aa5b4ab0e087350/research/notes/tm18-prime-rows/README.md">pacholigoooo. Prime rows and two-cell exclusion. Revision f4bb887.</a></li>
+<li><a href="https://github.com/zhupengshao-star/goldbach18-research/blob/5c5bc53268ce2c6b7877aaa03452cd4293df2875/proofs/blank15/README.md">zhupengshao-star. Local state lower bound, blank15. Revision 5c5bc53.</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/0004370272900483">A. W. Biermann. On the inference of Turing machines from sample computations. 1972.</a></li>
+<li><a href="https://embedded.cs.uni-saarland.de/publications/iccad15.pdf">A. Abel and J. Reineke. MeMin. ICCAD 2015.</a></li>
+<li><a href="https://arxiv.org/abs/2509.12337v2">The bbchallenge Collaboration. Determination of the fifth Busy Beaver value. 2026, v2.</a></li>
+<li><a href="https://proceedings.mlr.press/v355/dumitru26a.html">R. C. Dumitru, R. Yoshinaka and A. Shinohara. Single-string prefix learning. ICGI 2026.</a></li></ol>
+<p class="caption">Tool disclosure. OpenAI Codex assisted with code, formal proofs, experiments and drafting. Machine checks do not constitute independent human review. NOTICE records adaptations and credits.</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 English edition</span><b>08 / 08</b></footer>
+</article>
+</body></html>

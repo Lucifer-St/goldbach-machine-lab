@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="336" viewBox="0 0 1200 336" role="img" aria-labelledby="title description">
+  <title id="title">Goldbach Machine Lab</title>
+  <desc id="description">The 19-state machine scans the first of eight ones. The second block has four ones. The encoded pair 7 + 3 reaches 10 + 2 in 301 moves.</desc>
+  <rect width="1200" height="336" rx="18" fill="#fff"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#101114">
+    <text x="53" y="87" font-size="65" letter-spacing="-1.7">Goldbach Machine Lab</text>
+    <text x="1142" y="84" font-size="38" text-anchor="end" fill="#133eec">7 + 3 → 10 + 2</text>
+    <path d="M56 109H1144" fill="none" stroke="#101114" stroke-width="2"/>
+    <path d="M192 122H240V150L216 168L192 150Z" fill="#dc3b11"/>
+    <text x="216" y="148" fill="white" text-anchor="middle" font-size="26" font-style="italic">L</text>
+    <rect x="184" y="177" width="64" height="66" fill="#fff2ec"/>
+    <path d="M56 177H1144V243H56Z M120 177v66 M184 177v66 M248 177v66 M312 177v66 M376 177v66 M440 177v66 M504 177v66 M568 177v66 M632 177v66 M696 177v66 M760 177v66 M824 177v66 M888 177v66 M952 177v66 M1016 177v66 M1080 177v66" fill="none" stroke="#101114" stroke-width="2.4"/>
+    <g font-size="35" text-anchor="middle">
+      <text x="88" y="222">0</text>
+      <text x="152" y="222">0</text>
+      <text x="216" y="222" fill="#dc3b11">1</text>
+      <text x="280" y="222">1</text>
+      <text x="344" y="222">1</text>
+      <text x="408" y="222">1</text>
+      <text x="472" y="222">1</text>
+      <text x="536" y="222">1</text>
+      <text x="600" y="222">1</text>
+      <text x="664" y="222">1</text>
+      <text x="728" y="222">0</text>
+      <text x="792" y="222">1</text>
+      <text x="856" y="222">1</text>
+      <text x="920" y="222">1</text>
+      <text x="984" y="222">1</text>
+      <text x="1048" y="222">0</text>
+      <text x="1112" y="222">0</text>
+    </g>
+    <path d="M184 255v11H696v-11 M760 255v11H1016v-11" fill="none" stroke="#133eec" stroke-width="3"/>
+    <g font-size="27" font-style="italic" text-anchor="middle" fill="#133eec">
+      <text x="440" y="302">p = 7</text><text x="888" y="302">q = 3</text>
+    </g>
+  </g>
+</svg>

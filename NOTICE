@@ -1,0 +1,48 @@
+Goldbach Machine Lab
+Local research edition 1.0, 28 December 2026
+
+This distribution uses the Apache License, Version 2.0. Copyright and
+attribution notices in the original source files have been preserved.
+See LICENSE. External works linked below retain their respective terms.
+
+Adapted mathematical software
+
+Copyright (c) 2026 Google LLC. All rights reserved.
+Google DeepMind Cryptids, Apache-2.0
+https://github.com/google-deepmind/cryptids/tree/e525a72eafd243c034206e4a1ac2220f63661518
+
+The trimmed-tape semantics, integer-tape interpretation, machine designs
+and proof patterns in TMKernel, TMBridge and LC18TriProof are adaptations.
+They draw on Goldbach19, Goldbach21, Machines, ErdosTernary14 and
+CatalanMersenne16. Credits include Teruhashisama with Gemini-neon
+assistance, and we* (@mizopl) for catalan_mersenne_16. Changes include
+the trial interfaces, concrete table, local exclusions and composition.
+The new formal/Goldbach19.lean is a project-specific bridge and least-output
+argument. Upstream code, task descriptions and challenge implementations
+are not claimed as original work by this project.
+
+Design sources and data
+
+The boundary design acknowledges SESZFY's 19-state construction.
+https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20562665
+This package does not include the discussion's attached proof bundle.
+
+The fixed reference trace is numerical observation data derived from the
+public 18-state blank-halt table of skayla2007, revision c5627fe.
+https://github.com/skayla2007/goldbach-18-blank-halt/tree/c5627fe6946be89b01ee2d66e1cf713eb698d798
+No implementation files or proof text from that repository are distributed.
+
+The external test identifiers are mathematical data from the bbchallenge
+Collaboration, Determination of the fifth Busy Beaver value, v2, pp. 9, 15.
+https://arxiv.org/abs/2509.12337v2
+The five-state champion is due to Heiner Marxen and Juergen Buntrock.
+The solver, checker and tests in transfer are locally implemented.
+
+The portable regression, local-exclusion audit and optional CUDA comparison
+adapt this project's earlier LC18TriProof, LC18PivotSeal, lc18warp and
+cleanreport experiments. The general orbit and extremal results and the
+new blank-tape bridge were developed during consolidation. All results
+remain subject to the scope and limitations described in the report.
+
+OpenAI Codex assisted with development, experiments and report drafting.
+No external contributor or cited project is represented as endorsing this work.

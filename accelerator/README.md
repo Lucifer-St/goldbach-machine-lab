@@ -1,0 +1,7 @@
+# Optional CUDA replay
+
+Run `python -B accelerator/compare.py` from the package root. This port of the local controller test uses standard Python ctypes, a Windows NVIDIA driver, CUDA Toolkit 12 with nvrtc64_120_0.dll under CUDA_PATH/bin, and hardware supporting PTX for compute_89. We used CUDA 12.1 on an RTX 5070 Ti Laptop GPU. Other operating systems and driver/toolkit combinations were not tested. No third-party binaries are included. Do not disable Python assertions.
+
+The example represents 12 open commands of a seven-row boundary controller, with a 32-cell word, four input encodings, 15 test cases per encoding and a bounded return condition. CPU evaluation uses absolute cell positions. The GPU kernel checks packed words and expands one unspecified command in parallel. A fixed seed generates incomplete and complete tables. It includes a known successful control. The checker compares every probe and compares sorted open children and winners, which avoids relying on GPU scheduling order.
+
+The recorded run compared 84,120 probes, including 472 successful probes. Expansion examined 10,984 children and returned 7,409 open and 26 winning entries across test batches. Counts refer to these bounded tests and may include duplicates. A rejected probe may have left the tape window or exhausted its step bound. No such result is used as an unbounded proof. The CPU-only project works without this directory.

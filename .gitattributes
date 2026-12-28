@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+data/pivot-cuts.json -text
+formal/*.lean -text
+formal/*.txt -text

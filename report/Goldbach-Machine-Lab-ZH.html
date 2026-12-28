@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>小型图灵机的停机格与轨迹下界</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<article class="cover">
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　摘要</span></header>
+<div class="content">
+<h1>小型图灵机的停机格与轨迹下界</h1>
+<p class="lead">给图灵机留一个能停下来的位置，会挤掉多少计算能力？我们从一次未完成的 18 态哥德巴赫挑战中提取出两个可以精确回答的问题，分别研究指定轨迹和指定转移表。</p>
+<p class="note">对每个 k ≥ 2，都存在一条从空带出发的 2k 步轨迹。允许所有转移都有定义时，复现这条轨迹最少要 k 个状态。要求至少有一格可以停机时，最少要 k + 1 个。没有更短的轨迹能让一个 k 态实现遇到这个障碍。</p>
+<h2>四项可核验的结论</h2>
+<div class="table"><table>
+<tr><th>问题</th><th>结果</th><th>证据</th></tr>
+<tr><td>空带搜索</td><td>19 态机停机则输出最小反例</td><td>Lean 全称证明</td></tr>
+<tr><td>指定的三格补表</td><td>389,017 种全部排除</td><td>Lean 与独立回放</td></tr>
+<tr><td>保留停机格的最短代价</td><td>每个 k ≥ 2 都在 2k 步取到</td><td>Lean 全称证明</td></tr>
+<tr><td>一条公开轨迹的 17 态分界</td><td>1,025 步可行，1,026 步不可行</td><td>程序证书</td></tr>
+</table></div>
+<h2>哪些问题依然开放</h2>
+<p>这项工作没有解决哥德巴赫猜想。我们没有得到满足原挑战所有数对要求的 18 态机，也没有证明这种机器不存在。公开的 18 态空带等价构造 [2] 满足另一项规格。</p>
+<p>本文的贡献限于具体机器的复验、局部排除、一个关于最短轨迹的初等定理和可复现的有限实验。我们未确认这些结果的首创性。</p>
+<p class="caption">本地技术报告 · 2026 年 12 月 28 日 · 中英文同步版本 · 未经同行评议</p>
+<p class="caption">研究记录以可执行文件和定理名为索引。第 8 页列出复验方法、前人工作及工具使用说明。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>01 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　空带定理</span></header>
+<div class="content">
+<h1>一台从空带出发的 19 态机</h1>
+<p class="lead">设 bad(n) 表示 n 是不小于 4 的偶数，且不能写成两个素数之和。机器从全零纸带的 A 状态启动。每一步读取一位，写一位，向左或右移动一格，并进入下一状态。表中缺失的动作立即停机，不额外计步。</p>
+<h2>纸带怎样表示一个数对</h2>
+<p>状态 L 从第一块的左端读入。第一块有 p + 1 个 1，第二块有 q + 1 个 1，两块之间空一格。配置用相对读头的坐标比较，整体平移后相同的配置视为相等。</p>
+<div class="tape"><span>0</span><span>0</span><span class="read">1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span></div>
+<p class="caption">读头位于红色格，纸带表示 7 + 3。表中 L1 的动作是 0RC，表示写 0、向右走并进入 C。301 步后到达 10 + 2。</p>
+<h2>从局部动作到完整搜索</h2>
+<p>A 从空带用 43 步到达 (2,2)。对所有 p,q ≥ 2，若两数都为素数，机器在正数步后到达 (p + q,2)。否则到达 (p − 1,q + 1)。前者把总和增加 2，后者保持总和。到达 (1,q) 后再走两步，在 B 读 0 停机。</p>
+<p>对每个偶数 n，从 (n − 2,2) 开始，最迟在左数减到 1 时结束这一轮。有双素分解就能到下一轮。若存在反例，取最小的一个，逐轮归纳得到停机。若没有反例，严格递增的到达时间与任何有限停机时刻矛盾。</p>
+<p class="eq">t ≥ 43 + 4(n − 4)/2 + 4(n − 3) + 2 = 6n + 25</p>
+<p>任何从 p ≥ 2 返回 L 的路径，前三步必经 C、B、D。最小反例 n 之前有 (n − 4)/2 个成功阶段，失败阶段需走 n − 3 次数对更新。停机时相对坐标 −1 和 1 至 n 恰好为 1，其余为 0。</p>
+<p class="note">Goldbach19.result 和 firstOutput 证明上述结论。具体表沿用了 [1,3] 的设计思路。43 步是这张表的启动长度，未作最优性断言。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>02 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　局部排除</span></header>
+<div class="content">
+<h1>三格改写为什么救不了这张表</h1>
+<p class="lead">考察另一张 18 态表 pivot18。入口固定为 L，保留 33 个表格项，只放开 Q0、C0 和 L0。每格可以写 0 或 1、向左或右、进入 18 个状态之一，也可以直接停机。三个独立选择产生 73³ = 389,017 张表。</p>
+<h2>需要排除的性质</h2>
+<p>对每一对 p,q ≥ 2 都要求存在正数步到达第 2 页的指定后继，包括奇数和的输入。允许途中访问其他数对。这里没有空带前提，没有规定到达期限，也没有要求第一次返回就成功。</p>
+<div class="table"><table>
+<tr><th>矛盾类型</th><th>证书数</th><th>按审计顺序首次覆盖的表数</th></tr>
+<tr><td>单侧纸带重复并向外漂移</td><td>450</td><td>240,329</td></tr>
+<tr><td>到达目标前停机</td><td>128</td><td>97,453</td></tr>
+<tr><td>相对读头的完整配置重复</td><td>34</td><td>30,674</td></tr>
+<tr><td>合流后终值或奇偶性冲突</td><td>64</td><td>15,215</td></tr>
+<tr><td>必经后继的时差冲突</td><td>7</td><td>3,275</td></tr>
+<tr><td>反向前驱集合闭合</td><td>59</td><td>2,071</td></tr>
+<tr><td>并集</td><td><strong>742</strong></td><td><strong>389,017</strong></td></tr>
+</table></div>
+<p class="caption">证书的覆盖区域可以重叠。改变顺序会改变每类首次覆盖数。此表不能用来估计删掉某类证书后有多少构造会存活。</p>
+<h2>一个时差证书</h2>
+<p>把 Q0 设为 1LA，另两格任意。从 (4,3) 走 38 步，与从 (3,4) 走 36 步得到同一配置。按规则前者必须经过后者，而且这条路径不得重复配置。因此它必须在第 2 步就到达 (3,4)。实际第 2 步不在 L，产生矛盾。</p>
+<p>反向证书使用另一种论证。若有限集合包含目标、不含起点，又包含其所有允许的一步前驱，那么从起点永远不可能到达目标。将这个检查扩展到三个格子的动作集合，就能一次排除整批表。</p>
+<p class="caption">形式化入口为 LC18PivotSeal.result。独立审计文件为 gml/audit.py 与 data/pivot-cuts.json。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>03 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　方法迁移</span></header>
+<div class="content">
+<h1>合流时差能迁移到哪里</h1>
+<p class="lead">设部分确定性系统从 x 出发必须经过无穷多个互不相同的检查点。它的轨迹不可能重复配置，否则只能访问有限多个点。若 x 在 r > 0 步后到达 y，从 x、y 分别走 i、j 步又在 z 相遇，就有下式。</p>
+<p class="eq">i = r + j　x → y → z</p>
+<p>这给出可检验的矛盾。若 i ≤ j，或从 x 走 i − j 步没有到达 y，则这张表不符合约定。Orbit.counter 在 Lean 中证明了对任意单射编码 C、所有 C(n) 必须正步到达 C(n + 1) 的版本。原题允许终止，另由 LC18NoCycle 处理。</p>
+<h2>三种独立的计数规格</h2>
+<p>一元计数每次多写一个 1。二进制计数在最低位左侧留一个标记。双翼计数从中间的空格出发，每次让左右两块各增加一个 1。前两项各查全部 9⁴ 张二态表，后者查六态基准表至多改两格的 38,305 张表，包含原表。</p>
+<div class="table"><table>
+<tr><th>规格</th><th>步数</th><th>弱基线外新增</th><th>强基线外新增</th><th>仍未决</th></tr>
+<tr><td>一元</td><td>4</td><td>477</td><td><strong>60</strong></td><td>189</td></tr>
+<tr><td>一元</td><td>12</td><td>461</td><td><strong>1</strong></td><td>156</td></tr>
+<tr><td>一元</td><td>32</td><td>461</td><td><strong>1</strong></td><td>156</td></tr>
+<tr><td>二进制</td><td>4</td><td>96</td><td><strong>10</strong></td><td>17</td></tr>
+<tr><td>二进制</td><td>12</td><td>93</td><td><strong>0</strong></td><td>3</td></tr>
+<tr><td>二进制</td><td>32</td><td>93</td><td><strong>0</strong></td><td>2</td></tr>
+<tr><td>双翼</td><td>4</td><td>2</td><td><strong>0</strong></td><td>6,029</td></tr>
+<tr><td>双翼</td><td>12</td><td>623</td><td><strong>89</strong></td><td>3,509</td></tr>
+<tr><td>双翼</td><td>32</td><td>1,178</td><td><strong>205</strong></td><td>2,285</td></tr>
+</table></div>
+<p class="caption">每行独立。输入是 C(1) 至 C(7)，共六个相邻关系。步数为每个起点的前向上限。未决表示这些检查没有给出反证。</p>
+<p>弱基线查停机、重复和至多 24 个配置的完整前驱闭包。强基线再查单侧漂移和跳过已知必经点。两者复用相同前缀。数字是增加时差检查后额外排除的表数，未决列采用强基线加时差。</p>
+<p class="note">在 32 步设置下，双翼少剩 205 / 2,490 张，约 8.2%。二进制没有额外收益。只做三种人工规格，不能推断普遍加速。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>04 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　极值定理</span></header>
+<div class="content">
+<h1>最短的停机格代价</h1>
+<p class="lead">固定初始空带和一串写入、移动动作，状态编号任意。s 是复现这串动作所需的最少工作态数，允许全表有定义。h 要求表中至少有一个未定义格。轨迹末端不要求真的停机。允许未访问的状态。</p>
+<p class="eq">s ≤ h ≤ s + 1</p>
+<p>任意未访问的空格都能填上而不影响动作。在全定义表后加一个不会访问的空行，也能保留停机格。现在问第一次可能出现 h > k 且 s ≤ k 的长度。</p>
+<h2>定理　对每个 k ≥ 2，最短长度恰为 2k</h2>
+<p>少于 2k 步时，一张 k 行二符号表至少有一格没被访问。删掉这格的动作就得到同样长的复现。要证明上界，从空带构造下面这串动作。1R 表示写 1 并向右移动，幂表示重复次数。</p>
+<p class="eq">(1R)ᵏ⁻¹ (1L)ᵏ⁻¹ 1R 0R</p>
+<div class="line"><div style="width:50%">1R　1R　1R　1L</div><div style="width:37.5%">1L　1L　1R</div><div style="width:12.5%">0R</div></div>
+<p class="caption">k = 4 的八步例子。蓝色四步都读 0，深色与红色四步都读 1，最后一步才写 0。</p>
+<p>头从坐标 0 出发。最初 k 步走过 0 到 k − 1，写满一整块 1。随后向左走回 0，右移到 1 并擦除这一格。读入恰好分为 k 个 0 和 k 个 1。每个读入块都可把 k 个状态依序走一遍，两列共用同一个状态循环。</p>
+<p>同一读入块中，末步的动作与之前所有动作都不同。若有两次使用同一个状态，它们在共同的恒定输入下会同步执行，直到较后一次走到末步，迫使末步动作等于某个更早动作，矛盾。所以每列都要用满 k 行，留停机格必须多一行。</p>
+<p class="note">因而本例 s = k，h = k + 1。Sharp.earliest 核验任意 k 的结论，Sharp.determined 核验相同空带、相同写移必有相同读入。另以求解器实测 k = 2 至 20 的 95 个判定。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>05 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　固定轨迹</span></header>
+<div class="content">
+<h1>逐步复刻的分界</h1>
+<p class="lead">取 skayla2007 公开 18 态机 [2]，从空带逐步记录写位和移动方向，状态名任意重排。把目标限制为复刻这个前缀。留格时可以在任意一处停机，允许从未用到。</p>
+<div class="table"><table>
+<tr><th>前缀长度</th><th>最小全定义状态数</th><th>最小留格状态数</th></tr>
+<tr><td>1,025</td><td>17</td><td>17</td></tr>
+<tr><td>1,026 至 1,541</td><td>17</td><td><strong>18</strong></td></tr>
+</table></div>
+<p>对 1,025 步，16 态全定义无解，17 态有一个留格实现。对第 1,026 步，该实现写 0 向左，参考机写 1 向左。只说明这一张表失败还不够。必须对所有 17 态表排除两种容量分配，即两列最多分别使用 (16,17) 或 (17,16) 行。</p>
+<h2>证书检查方法</h2>
+<p>给每个时刻一个待定状态。在相同状态读同一位，动作必须一致，后继状态必须相等。若两时刻在某个共同读入串上产生不同动作，则必须分开。互斥时刻占满一列后，该列的其他访问只能并入这些代表。分支时检查所有可能的并入，以及容量允许时的新代表。</p>
+<p>1,026 步排除用到 44 个搜索节点。独立检查器重新计算冲突和分支覆盖。1,541 步另有全定义 17 态和留格 18 态两个可行表，前缀单调性给出整段结论。此处属于 Python 证书，尚无逐例 Lean 核验。</p>
+<h2>外部样例的对照</h2>
+<div class="table"><table>
+<tr><th>公开五态机 [8]</th><th>四态全定义首次不可行</th><th>四态留格首次不可行</th></tr>
+<tr><td>Marxen–Buntrock</td><td>24</td><td>17</td></tr>
+<tr><td>循环例</td><td>9</td><td>9</td></tr>
+<tr><td>平移循环例</td><td>14</td><td>11</td></tr>
+</table></div>
+<p class="caption">每个边界均核对前一长度的可行表和下一长度的排除。三张原表均回放 4,096 步。另将一、二态求解器与穷举对照，16,380 个判定相符。所测的是轨迹，改变算法后没有以上限制。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>06 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　失败分析</span></header>
+<div class="content">
+<h1>一千一百五十万步后的误停</h1>
+<p class="lead">在另一个 17 态实验里，一台机器正确完成了前 114 段数对更新，随后在总和 98 处停了下来。只要写出 98 = 79 + 19，就知道错在这台机器。</p>
+<p class="eq">89 + 9 = 98 = 79 + 19</p>
+<h2>让失败可复现</h2>
+<p>本例从预写的 (3,3) 出发。左块有 p + 1 个 1，右块只有 q 个 1。每逢双素，下一组为 (p + q − 1,3)。遇到合数时，目标为 (p − 1,q + 1)。它使用自己的规则，与第 2 页的启动和编码不同。</p>
+<div class="table"><table>
+<tr><th>事件</th><th>累计步数</th><th>检查点</th></tr>
+<tr><td>预写起点</td><td>0</td><td>3 + 3</td></tr>
+<tr><td>进入最后一次左合更新</td><td>10,970,932</td><td>90 + 8</td></tr>
+<tr><td>首次左素右合</td><td>11,100,838</td><td>89 + 9</td></tr>
+<tr><td>M 读 0 时停机</td><td><strong>11,508,491</strong></td><td>读头坐标 101</td></tr>
+</table></div>
+<p>前 46 次双素和 68 次左合数检查全部通过。最后一段单独走了 407,653 步。9 可以被 3 整除，正确的下一组应当是 (88,10)。在这里停下，遗漏了更靠后的双素见证。</p>
+<h2>怎样设计更有效的测试</h2>
+<p>直接把 (89,9) 写入纸带，可在约占原步数 3.5% 的运行中重现同一误停。筛查时应按程序分支挑输入，明确覆盖左合、双素和左素右合。对要证明的机器，有限抽样仍然需要全称论证补足。</p>
+<p class="note">在 index.html 选择「17 态失败现场」，跳到 89 + 9 或误停位置。Python 一次连续运行生成 115 段索引。浏览器按段重算，逐格模拟。Node 测试另核对每段终点和衔接。</p>
+<p class="caption">这个 17 态失败案例与第 6 页用来复刻公开轨迹的 17 态证书分属不同的转移表。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>07 / 08</b></footer>
+</article>
+<article>
+<header><b>Goldbach Machine Lab</b><span>技术报告　/　复验与来源</span></header>
+<div class="content">
+<h1>复验与文献定位</h1>
+<p class="lead">本项目允许离线检查三类证据。Lean 负责全称命题，Python 检查有限证书，模拟器展示具体运行。各类证据的适用范围见前七页。</p>
+<pre>python -B verify.py --full
+python -B transfer/external.py
+node tests/engine.cjs
+python -B formal/verify.py --replay</pre>
+<p class="caption">在包根目录运行。Lean 4.36.0 使用锁定的 Mathlib 缓存。首次取依赖及复验公理见 formal/README.md。CUDA 为单独的可选对照，84,120 次测试中有限判定与 CPU 一致。</p>
+<h2>与已有工作的关系</h2>
+<p>Cryptids 已有 19 态构造 [1]，社区另有 18 态空带机 [2]、19 态边界控制 [3]、两格 5,329 种补法的 Lean 排除 [4]、固定轨迹与停机格的局部下界 [5]。三格覆盖和 1,026 步分界针对不同的表或输入。不能用规模比较算法效率。</p>
+<p>从样例恢复图灵机、最小化不完全指定的 Mealy 机都有先例 [6,7]。单串前缀学习的困难性 [9] 不直接等价于受纸带反馈约束的问题。与完整确定第五个 Busy Beaver 值 [8] 相比，本项目只解决了受限子问题。</p>
+<ol class="refs"><li><a href="https://github.com/google-deepmind/cryptids/blob/e525a72eafd243c034206e4a1ac2220f63661518/Cryptids/Goldbach19.lean">Google DeepMind. Cryptids, Goldbach19.lean. Revision e525a72.</a></li>
+<li><a href="https://github.com/skayla2007/goldbach-18-blank-halt/tree/c5627fe6946be89b01ee2d66e1cf713eb698d798">skayla2007. An 18-state blank-tape halting machine for Goldbach. Revision c5627fe.</a></li>
+<li><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20562665">SESZFY. 19-state construction, discussion #9250, comment 20562665.</a></li>
+<li><a href="https://github.com/pacholigoooo/goldbach-proofs/blob/f4bb8874983f87c4b5d62a4a3aa5b4ab0e087350/research/notes/tm18-prime-rows/README.md">pacholigoooo. Prime rows and two-cell exclusion. Revision f4bb887.</a></li>
+<li><a href="https://github.com/zhupengshao-star/goldbach18-research/blob/5c5bc53268ce2c6b7877aaa03452cd4293df2875/proofs/blank15/README.md">zhupengshao-star. Local state lower bound, blank15. Revision 5c5bc53.</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/0004370272900483">A. W. Biermann. On the inference of Turing machines from sample computations. 1972.</a></li>
+<li><a href="https://embedded.cs.uni-saarland.de/publications/iccad15.pdf">A. Abel and J. Reineke. MeMin. ICCAD 2015.</a></li>
+<li><a href="https://arxiv.org/abs/2509.12337v2">The bbchallenge Collaboration. Determination of the fifth Busy Beaver value. 2026, v2.</a></li>
+<li><a href="https://proceedings.mlr.press/v355/dumitru26a.html">R. C. Dumitru, R. Yoshinaka and A. Shinohara. Single-string prefix learning. ICGI 2026.</a></li></ol>
+<p class="caption">研究工具披露　OpenAI Codex 用于程序与证明开发、实验和技术报告起草。程序回放不等同于独立的人类审稿。第三方署名和改编记录见 NOTICE。</p>
+</div>
+<footer><span>28 DEC 2026　 ·　 1.0　 ·　 中文版</span><b>08 / 08</b></footer>
+</article>
+</body></html>

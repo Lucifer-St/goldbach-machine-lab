@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一台寻找哥德巴赫反例的机器 · Goldbach Machine Lab</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><strong class="wordmark"><span class="symbol" aria-hidden="true">■■■</span>Goldbach Machine Lab</strong>
+<nav><button id="proof" data-i="proof"></button><a href="report/Goldbach-Machine-Lab.pdf" data-i="report"></a><button id="lang">EN</button></nav></header>
+<main>
+<h1 data-i="title"></h1><p class="intro" data-i="intro"></p>
+<div class="tabs">
+<button id="asc" data-i="asc" aria-pressed="true"></button>
+<button id="warm" data-i="warm" aria-pressed="false"></button>
+<button id="edit" data-i="edit" aria-pressed="false"></button>
+</div>
+<section class="experiment">
+<div class="topline"><select id="sample"></select>
+<div id="jumps" hidden><button class="link" id="right" data-i="right"></button><button class="link" id="end" data-i="end"></button></div>
+<span class="clock" id="counter"></span></div>
+<div id="patch" hidden><label><span data-i="slot"></span> <select id="slot"></select></label>
+<span id="old"></span> → <select id="new"></select>
+<button class="link" id="undo" data-i="undo"></button></div>
+<div id="tape" role="img"></div>
+</section>
+<input type="range" min="0" max="1" value="0" id="seek">
+<div class="bar">
+<button class="run" id="run"></button>
+<button id="back"><svg viewBox="0 0 20 20"><path d="M3 3H6V17H3ZM17 3L7 10L17 17Z"/></svg></button>
+<button id="fwd"><svg viewBox="0 0 20 20"><path d="M17 3H14V17H17ZM3 3L13 10L3 17Z"/></svg></button>
+<button id="pair" data-i="next"></button>
+<button id="reset" data-i="reset"></button>
+<select id="speed"><option value="6">1×</option><option value="60">10×</option><option value="600">100×</option><option value="60000">10,000×</option><option value="1200000">200,000×</option></select>
+<output id="action"></output>
+</div>
+<section class="notes">
+<div><h2 id="question"></h2><p id="answer"></p><p id="detail"></p></div>
+<div class="formula"><div id="formula"></div><button id="table" class="link" data-i="table"></button></div>
+</section>
+</main>
+<footer><button id="guide" data-i="guide"></button><button id="short" class="link" data-i="short"></button><span id="status"></span></footer>
+<dialog id="modal"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close">×</button></div><div id="body"></div></dialog>
+<script>
+const DATA = /* DATA */;
+ /* ENGINE */
+ /* APP */
+</script>
+</body>
+</html>

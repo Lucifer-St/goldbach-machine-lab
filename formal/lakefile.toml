@@ -1,0 +1,38 @@
+name = "goldbachMachineLab"
+defaultTargets = ["GoldbachMachineLab"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "GoldbachMachineLab"
+roots = [
+  "LC18BypassBack",
+  "LC18BypassBase",
+  "LC18BypassDrift",
+  "LC18NoCycle",
+  "LC18Order",
+  "LC18PivotSeal",
+  "LC18PivotSealBank",
+  "LC18PivotSealBase",
+  "LC18PivotSealBoxes0",
+  "LC18PivotSealBoxes1",
+  "LC18PivotSealClose0",
+  "LC18PivotSealClose1",
+  "LC18PivotSealCuts0",
+  "LC18PivotSealCuts1",
+  "LC18PivotSealCuts2",
+  "LC18PivotSealCuts3",
+  "LC18PivotSealCuts4",
+  "LC18PivotSealFold",
+  "LC18TriProof",
+  "Macro",
+  "TMBridge",
+  "TMKernel",
+  "Goldbach19",
+  "Orbit",
+  "Sharp",
+  "Audit"
+]

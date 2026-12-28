@@ -1,0 +1,1 @@
+"""Goldbach Machine Lab. Python 3.10+, standard library only."""

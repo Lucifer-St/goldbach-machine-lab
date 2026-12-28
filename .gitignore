@@ -1,0 +1,16 @@
+AGENTS.md
+MEMORY.md
+.venv/
+.lake/
+.build/
+.private/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.log
+*.aux
+*.out
+.DS_Store
+Thumbs.db
+.ruff_cache/

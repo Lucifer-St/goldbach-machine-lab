@@ -1,0 +1,49 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--blue:#133eec;--red:#c8390e;--muted:#515967;--hair:#c8cfd9}
+body{margin:0;background:#eef0f5;color:#101218;font:11pt/1.47 Arial,sans-serif}
+:lang(zh-CN) body{font:11pt/1.62 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+article{background:white;position:relative;width:210mm;height:297mm;margin:9mm auto;padding:14mm 18mm 17mm;break-after:page}
+article:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:baseline}
+header{font:bold 12pt Georgia,serif;border-bottom:1.6pt solid;padding-bottom:3mm;margin-bottom:9mm}
+header span{font:9.8pt Consolas,monospace;letter-spacing:.06em}
+footer{position:absolute;bottom:10mm;left:18mm;right:18mm;border-top:.8pt solid #99a0ac;padding-top:2.4mm;color:var(--muted);font-size:9.5pt}
+header b:before{content:"■■■";letter-spacing:2pt;margin-right:7pt;font:11pt Arial}
+h1,h2,.eq{font-family:Georgia,"SimSun",serif}
+h1{font-weight:bold;font-size:28pt;letter-spacing:-.7pt;line-height:1.12;margin:0 0 6mm}
+h2{font-size:16.5pt;line-height:1.22;margin:6mm 0 2mm}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:.01em;line-height:1.25}
+p{margin:0 0 3.3mm}
+.lead{font-size:12.3pt;line-height:1.5;margin:0 0 5mm}
+.eq{font-size:17.5pt;line-height:1.35;text-align:center;color:var(--blue);font-weight:700;margin:5mm 0}
+.note{padding:3mm 0 3mm 4mm;border-left:2pt solid var(--blue);margin:5mm 0;font-size:10.8pt;background:#f5f7ff;padding-right:3mm}
+.table{margin:4.5mm 0 4mm}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:10.4pt}
+td,th{border-bottom:.65pt solid var(--hair);padding:1.8mm 2mm;text-align:right;line-height:1.32}
+th{border-top:1.2pt solid;border-bottom:1pt solid;font-size:9.8pt;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:.75pt solid #848d9d}
+td strong,a{color:var(--blue)}
+.caption,.refs{color:var(--muted);font-size:9.55pt;line-height:1.46}
+.caption{margin:2mm 0 3.5mm}
+.refs{color:#222735;padding-left:6mm}
+.refs li{padding-left:1mm;margin-bottom:1.6mm}
+a{text-decoration:underline;text-underline-offset:1.5pt}
+pre,code{font:10.3pt/1.4 Consolas,"Courier New",monospace}
+pre{border-left:2pt solid;padding:2mm 3mm;background:#f3f4f6;margin:3mm 0;white-space:pre-wrap}
+.cover h1{font-size:33pt;margin-top:12mm;margin-bottom:6mm}
+.cover header{margin-bottom:0}
+.cover .lead{font-size:13.2pt}
+.tape{display:flex;width:100%;margin:8mm 0 2mm}
+.tape span{flex:1;line-height:9.8mm;font-family:Georgia,serif;font-weight:bold;text-align:center;font-size:15pt;border:1.2pt solid;border-right:0}
+.tape span:last-child{border-right:1.2pt solid}
+.tape .read{color:var(--red);background:#fff3ed;border-color:#101218}
+.line{display:flex;margin:5mm 0 2mm;color:white;font-weight:bold;font-size:10.2pt}
+.line div{text-align:center;padding:2mm 0;background:var(--blue)}
+.line div:nth-child(2){background:#353e53}.line div:nth-child(3){background:var(--red)}
+@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{margin:0}}
+article:nth-child(4) td,article:nth-child(4) th{padding:1mm 2mm;line-height:1.16;font-size:10pt}
+article:nth-child(4) p{margin-bottom:2.3mm}
+article:nth-child(4) .eq{margin:3mm 0}
+article:nth-child(4) h2{margin-top:4mm}
+article:nth-child(4) .note{margin:3mm 0}
